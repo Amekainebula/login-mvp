@@ -8,7 +8,9 @@ class LoginServiceTest {
     String u = "admin", p = "password123";
 
     @Test void valid() { // TC-001
-        assertTrue(s.login(u,p).startsWith("TOKEN-"));
+        String token = s.login(u,p);
+        assertNotNull(token);
+        assertTrue(token.startsWith("TOKEN-"));
     }
     @Test void wrong() { // TC-002
         assertNull(s.login(u,"wrongpass"));
